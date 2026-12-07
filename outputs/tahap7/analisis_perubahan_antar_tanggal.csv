@@ -1,0 +1,4 @@
+Tanggal,Jumlah_Kapal,Panjang_Median_m,Panjang_Mean_m,Luas_Median_m2,Luas_Mean_m2,Rasio_Sumbu_Mean,Kecil (<50 m),Sedang (50-100 m),Besar (>=100 m),Delta_Jumlah_vs_Prev,Delta_Panjang_Mean_m
+2026-07-05,83,78.6,78.88,2492.8,2598.79,1.8,29,18,36,,
+2026-07-17,58,92.65,85.64,3946.95,3170.95,1.72,10,22,26,-25.0,6.76
+2026-07-29,39,99.5,85.72,3116.0,2933.16,1.74,11,9,19,-19.0,0.08

@@ -1,0 +1,72 @@
+[
+  {
+    "ID_Kapal": "2026-07-05_K013",
+    "Panjang_m": 144.4,
+    "Jumlah_Titik_Kontur": 36,
+    "Panjang_Chain_Code": 36,
+    "Chain_Code_8Arah": "000666676776670566543312232322342222"
+  },
+  {
+    "ID_Kapal": "2026-07-05_K056",
+    "Panjang_m": 143.8,
+    "Jumlah_Titik_Kontur": 34,
+    "Panjang_Chain_Code": 34,
+    "Chain_Code_8Arah": "0666566766566656532222122212223012"
+  },
+  {
+    "ID_Kapal": "2026-07-05_K049",
+    "Panjang_m": 141.3,
+    "Jumlah_Titik_Kontur": 33,
+    "Panjang_Chain_Code": 33,
+    "Chain_Code_8Arah": "000677006706707664443433423342322"
+  },
+  {
+    "ID_Kapal": "2026-07-05_K038",
+    "Panjang_m": 141.2,
+    "Jumlah_Titik_Kontur": 33,
+    "Panjang_Chain_Code": 33,
+    "Chain_Code_8Arah": "007070007000077544434443444434222"
+  },
+  {
+    "ID_Kapal": "2026-07-05_K006",
+    "Panjang_m": 135.3,
+    "Jumlah_Titik_Kontur": 32,
+    "Panjang_Chain_Code": 32,
+    "Chain_Code_8Arah": "77707007707566443442323344423201"
+  },
+  {
+    "ID_Kapal": "2026-07-05_K022",
+    "Panjang_m": 134.5,
+    "Jumlah_Titik_Kontur": 32,
+    "Panjang_Chain_Code": 32,
+    "Chain_Code_8Arah": "00007000700767654343444234443421"
+  },
+  {
+    "ID_Kapal": "2026-07-05_K050",
+    "Panjang_m": 134.1,
+    "Jumlah_Titik_Kontur": 32,
+    "Panjang_Chain_Code": 32,
+    "Chain_Code_8Arah": "07001066545456544454522312101101"
+  },
+  {
+    "ID_Kapal": "2026-07-05_K042",
+    "Panjang_m": 133.6,
+    "Jumlah_Titik_Kontur": 33,
+    "Panjang_Chain_Code": 33,
+    "Chain_Code_8Arah": "000070766444445444444423411000001"
+  },
+  {
+    "ID_Kapal": "2026-07-05_K062",
+    "Panjang_m": 133.6,
+    "Jumlah_Titik_Kontur": 35,
+    "Panjang_Chain_Code": 35,
+    "Chain_Code_8Arah": "70666553444344544334220000000000001"
+  },
+  {
+    "ID_Kapal": "2026-07-05_K081",
+    "Panjang_m": 130.6,
+    "Jumlah_Titik_Kontur": 31,
+    "Panjang_Chain_Code": 31,
+    "Chain_Code_8Arah": "0766454544554444423101010010001"
+  }
+]

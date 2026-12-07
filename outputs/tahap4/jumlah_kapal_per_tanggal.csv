@@ -1,0 +1,4 @@
+Tanggal,Piksel_CFAR_Mentah,Komponen_Sebelum_Filter,Verifikasi_CCL_vs_Skimage_OpenCV,Jumlah_Kapal_Terdeteksi
+2026-07-05,3085,147,100% Identik,83
+2026-07-17,2624,102,100% Identik,58
+2026-07-29,1617,64,100% Identik,39

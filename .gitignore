@@ -1,0 +1,11 @@
+# Dataset mentah & file hasil GeoTIFF berukuran besar (simpan di Google Drive)
+Dataset/*.zip
+data/
+processed/
+
+# Cache & sistem
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db

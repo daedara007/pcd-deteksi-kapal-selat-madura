@@ -1,0 +1,4 @@
+Tanggal,Jumlah_Kapal,Panjang_Min_m,Panjang_Median_m,Panjang_Mean_m,Panjang_Max_m,Lebar_Mean_m,Luas_Median_m2,Luas_Mean_m2,Rasio_Sumbu_Mean,VV_Max_Mean_dB
+2026-07-05,83,16.7,78.6,78.88,144.4,42.73,2492.8,2598.79,1.8,9.75
+2026-07-17,58,16.7,92.65,85.64,133.6,49.78,3946.95,3170.95,1.72,10.63
+2026-07-29,39,16.7,99.5,85.72,136.5,47.74,3116.0,2933.16,1.74,11.12
