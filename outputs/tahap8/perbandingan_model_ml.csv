@@ -1,10 +1,15 @@
 Model,Skema_CV,Accuracy,Precision,Recall,F1_Score,ROC_AUC,PR_AUC
 Baseline CA-CFAR (Tanpa ML),Semua Kandidat,0.7611,0.7611,1.0,0.8644,,
-Logistic Regression,Stratified 5-Fold (mean),0.8778,0.9633,0.8751,0.9147,0.9623,0.987
-Logistic Regression,Leave-One-Date-Out (OOF),0.8611,0.959,0.854,0.9035,0.9625,0.9876
-SVM (RBF),Stratified 5-Fold (mean),0.8833,0.956,0.8899,0.9204,0.9632,0.9889
-SVM (RBF),Leave-One-Date-Out (OOF),0.9111,0.9618,0.9197,0.9403,0.9598,0.987
-Random Forest,Stratified 5-Fold (mean),0.9111,0.9515,0.9341,0.9413,0.9721,0.9917
-Random Forest,Leave-One-Date-Out (OOF),0.8778,0.9457,0.8905,0.9173,0.9638,0.9877
-Gradient Boosting,Stratified 5-Fold (mean),0.8833,0.9024,0.9487,0.9249,0.9368,0.9763
-Gradient Boosting,Leave-One-Date-Out (OOF),0.9056,0.9286,0.9489,0.9386,0.9295,0.9636
+Baseline Aturan Tunggal (Piksel >= 15),Semua Kandidat (Tanpa Training),0.9056,0.9412,0.9343,0.9377,0.9514,0.9842
+Logistic Regression,Stratified 5-Fold (mean),0.8944,0.971,0.8899,0.9265,0.9544,0.9809
+Logistic Regression,Leave-One-Date-Out (OOF),0.8667,0.9669,0.854,0.907,0.9579,0.985
+Logistic Regression,Spatial Block GroupKFold (OOF),0.9,0.9685,0.8978,0.9318,0.9633,0.9856
+SVM (RBF),Stratified 5-Fold (mean),0.8944,0.956,0.9048,0.9287,0.9659,0.9898
+SVM (RBF),Leave-One-Date-Out (OOF),0.9222,0.9556,0.9416,0.9485,0.9586,0.9872
+SVM (RBF),Spatial Block GroupKFold (OOF),0.9222,0.9489,0.9489,0.9489,0.9701,0.9905
+Random Forest,Stratified 5-Fold (mean),0.9111,0.9499,0.9341,0.9409,0.9685,0.9904
+Random Forest,Leave-One-Date-Out (OOF),0.8944,0.9609,0.8978,0.9283,0.9639,0.9877
+Random Forest,Spatial Block GroupKFold (OOF),0.9278,0.9493,0.9562,0.9527,0.9725,0.9907
+Gradient Boosting,Stratified 5-Fold (mean),0.9,0.9105,0.9632,0.9359,0.9268,0.9692
+Gradient Boosting,Leave-One-Date-Out (OOF),0.8944,0.9338,0.927,0.9304,0.9295,0.9637
+Gradient Boosting,Spatial Block GroupKFold (OOF),0.9167,0.9178,0.9781,0.947,0.7875,0.8527
