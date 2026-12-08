@@ -1,32 +1,53 @@
 # Deteksi & Analisis Sebaran Ukuran Kapal — Selat Madura (Sentinel-1 IW GRD)
 
 **Kelompok 10 — Tugas Besar Pengolahan Citra Digital (ITK)**
-- **Kevin Jonathan Wijaya (11241040)** — Tahap 4–5 (CA-CFAR & CCL *from scratch*, perbandingan Otsu, uji sensitivitas, ekstraksi fitur ukuran) & Pengelolaan Repo Git
+- **Kevin Jonathan Wijaya (11241040)** — Tahap 4–5 (CA-CFAR & CCL *from scratch*, perbandingan Otsu, uji sensitivitas lintas 3 tanggal, ekstraksi fitur ukuran/tekstur) & Pengelolaan Repo Git
 - **Muhammad Wisnu Wardhana (11241063)** — Tahap 1–3 (Akuisisi data Sentinel-1, metadata, eksplorasi dataset, prapemrosesan SAR)
-- **Tiara Saparang (11241085)** — Tahap 6–7 (Ground truth manual 100–200 objek, representasi kontur & peta kepadatan, evaluasi metrik & analisis galat)
+- **Tiara Saparang (11241085)** — Tahap 6–7 (Ground truth manual 180 kandidat + blind tiles, representasi kontur & peta kepadatan, evaluasi metrik & analisis galat)
+
+> **Branch Repository:**
+> - **`main`** — Pipeline utama Tugas Besar (**Tahap 1–7**, versi standar yang dinilai sesuai proposal).
+> - **`ml-post-cfar`** — Cabang eksperimen tambahan (**Tahap 8**: filter *false positive* pasca-CA-CFAR berbasis *Machine Learning* dengan validasi *Spatial Block `GroupKFold`* & *Leave-One-Date-Out*).
 
 ---
 
 ## Struktur Proyek
-- `Tahap_1_3_Selat_Madura_Colab.ipynb` — Akuisisi, metadata, eksplorasi dataset, AOI clip, static masking, Lee 5×5 & Median 3×3, ENL.
-- `Tahap_4_5_Selat_Madura_Colab.ipynb` — 2D CA-CFAR *from scratch*, perbandingan Otsu, uji sensitivitas, Two-Pass CCL *from scratch*, ekstraksi fitur ukuran kapal (Stasolla & Greidanus, 2016), Freeman Chain Code.
-- `Tahap_6_7_Selat_Madura_Colab.ipynb` — Fourier Descriptor, tabel atribut lengkap, peta kepadatan, analisis perubahan antar tanggal (P3), lembar verifikasi & evaluasi ground truth.
-- `Tahap_8_ML_PostCFAR_Selat_Madura_Colab.ipynb` *(branch `ml-post-cfar`)* — Eksperimen lanjutan filter *false positive* pasca-CA-CFAR menggunakan *Machine Learning* berbasis fitur (`Logistic Regression`, `SVM RBF`, `Random Forest`, `Gradient Boosting`) dengan validasi *Stratified 5-Fold* & *Leave-One-Date-Out*.
+- `Tahap_1_3_Selat_Madura_Colab.ipynb` — Akuisisi, metadata (`metadata_scenes.csv`), eksplorasi dataset, AOI clip, *static masking*, Lee 5×5 & Median 3×3, ENL.
+- `Tahap_4_5_Selat_Madura_Colab.ipynb` — 2D CA-CFAR *from scratch*, perbandingan Otsu, uji sensitivitas 3 tanggal, Two-Pass CCL *from scratch*, ekstraksi fitur ukuran (`Panjang_m`, `Lebar_m`, `Perimeter_m`, `Kekompakan` bebas clamp, `Eksentrisitas`, tekstur `GLCM`), Freeman Chain Code.
+- `Tahap_6_7_Selat_Madura_Colab.ipynb` — Fourier Descriptor, tabel atribut lengkap, peta kepadatan, analisis P3 antar tanggal, lembar verifikasi kandidat, generator *blind verification tiles* (`outputs/tahap7/blind_tiles/`), & evaluasi ground truth.
 - `Dataset/GeoJson/selatmadura.geojson` — Batas Area of Interest (AOI) Selat Madura.
-- `outputs/` — Seluruh tabel CSV, grafik PNG, peta deteksi/kepadatan, lembar verifikasi, dan hasil eksperimen ML (`outputs/tahap8/`).
+- `outputs/` — Seluruh tabel CSV, grafik PNG, peta deteksi/kepadatan, dan lembar verifikasi.
+- `requirements.txt` — Daftar pustaka dan versi Python yang teruji.
 
-> **Catatan Dataset:** File `.zip` citra mentah Sentinel-1 dan folder `processed/*.tif` tidak di-commit ke GitHub karena ukuran file besar; seluruhnya tersedia di folder Google Drive bersama `PCD/Tubes_PCD`.
+---
+
+## Cara Menjalankan Proyek
+
+### 1. Menjalankan di Lokal
+```bash
+pip install -r requirements.txt
+# Letakkan 3 arsip Sentinel-1 hasil ekspor Copernicus Browser (*.zip) ke folder Dataset/
+jupyter nbconvert --to notebook --execute --inplace Tahap_1_3_Selat_Madura_Colab.ipynb
+jupyter nbconvert --to notebook --execute --inplace Tahap_4_5_Selat_Madura_Colab.ipynb
+jupyter nbconvert --to notebook --execute --inplace Tahap_6_7_Selat_Madura_Colab.ipynb
+```
+
+### 2. Menjalankan di Google Colab
+1. Unggah file `.zip` citra mentah Sentinel-1 dan `Dataset/GeoJson/selatmadura.geojson` ke folder Google Drive `MyDrive/PCD/Tubes_PCD/Dataset/` (atau clone repo ini lalu siapkan folder `Dataset/`).
+   - *Tautan Google Drive dataset bersama:* `<tambahkan URL Drive share link tim di sini setelah set akses Anyone with the link (Viewer)>`
+2. Jalankan notebook secara berurutan: `Tahap_1_3` → `Tahap_4_5` → `Tahap_6_7`.
+
+> **Catatan Dataset:** File `.zip` citra mentah Sentinel-1 dan folder `processed/*.tif` tidak di-commit ke GitHub karena ukuran file besar. Data berasal dari ekspor Copernicus Browser (`Gamma0 linear`, piksel `8,35 × 8,29 m` pada `EPSG:4326`). Kolom jam akuisisi UTC aktual, Product ID (`S1x_IW_GRDH_...`), satelit, dan arah lintasan pada `outputs/tahap1/metadata_scenes.csv` perlu dilengkapi dari riwayat katalog Copernicus Browser.
 
 ---
 
 ## Panduan Verifikasi Ground Truth Manual (Untuk Tim)
-1. Buka 3 lembar gambar kandidat di folder `outputs/tahap7/`:
-   - `lembar_verifikasi_2026-07-05.png` (83 kandidat)
-   - `lembar_verifikasi_2026-07-17.png` (58 kandidat)
-   - `lembar_verifikasi_2026-07-29.png` (39 kandidat)
-2. Buka `outputs/tahap5/kandidat_ground_truth_label.csv` (di Google Sheets / Excel / VS Code).
-3. Cocokkan kode di atas tiap kotak (`K001`, `K002`, ...) dengan kolom `ID_Kapal`, lalu isi kolom `Label_Manual_GT`:
-   - `1` = **Kapal Asli (TP)** — tampak terang/kontras terhadap laut gelap.
-   - `0` = **Bukan Kapal / Noise / Pecahan Dobel (FP)** — bintik redup *sea clutter* atau fragmen terpisah.
-4. *(Opsional)* Cek `outputs/tahap5/peta_deteksi_kapal_*.png`; jika ada kapal terang yang tidak dilingkari cyan, catat jumlahnya di `outputs/tahap7/ground_truth_fn.csv` (`Tanggal,Jumlah_FN`).
-5. Setelah CSV selesai diisi, jalankan ulang **Cell 8** di `Tahap_6_7_Selat_Madura_Colab.ipynb` untuk menghitung **TP, FP, FN, Presisi, Recall, F1, IoU, dan Akurasi Keseluruhan**.
+
+### A. Verifikasi Kandidat (`180` objek — Sudah Selesai: `137 TP`, `43 FP`)
+1. Lembar visual tersedia di `outputs/tahap7/lembar_verifikasi_*.png`.
+2. Label tersimpan pada `outputs/tahap5/kandidat_ground_truth_label.csv` (`1` = Kapal Asli, `0` = Bukan Kapal / Clutter / Fragmen `"dobel"`).
+
+### B. Verifikasi *Blind Tiles* Independen (`outputs/tahap7/blind_tiles/` — Untuk `FN`, `Recall`, & Otsu)
+1. Buka 18 potongan citra bersih (`360 × 360` px ≈ `3 × 3 km`, **tanpa overlay CFAR**) di `outputs/tahap7/blind_tiles/`.
+2. Catat koordinat `(Row_Tile, Col_Tile)` setiap kapal terang yang terlihat ke `outputs/tahap7/ground_truth_tile_kapal.csv` (mengacu ke daftar bounds di `outputs/tahap7/daftar_blind_tiles.csv`).
+3. Jalankan ulang sel **2B** pada `Tahap_6_7_Selat_Madura_Colab.ipynb` untuk menghitung **`TP`, `FP`, `FN`, `Precision`, `Recall`, dan `F1-Score`** sekaligus untuk **CA-CFAR** dan **Otsu Global** (`outputs/tahap7/evaluasi_tile_cfar_vs_otsu.csv`).
