@@ -47,7 +47,7 @@ jupyter nbconvert --to notebook --execute --inplace Tahap_6_7_Selat_Madura_Colab
 1. Lembar visual tersedia di `outputs/tahap7/lembar_verifikasi_*.png`.
 2. Label tersimpan pada `outputs/tahap5/kandidat_ground_truth_label.csv` (`1` = Kapal Asli, `0` = Bukan Kapal / Clutter / Fragmen `"dobel"`).
 
-### B. Verifikasi *Blind Tiles* Independen (`outputs/tahap7/blind_tiles/` — Untuk `FN`, `Recall`, & Otsu)
-1. Buka 18 potongan citra bersih (`360 × 360` px ≈ `3 × 3 km`, **tanpa overlay CFAR**) di `outputs/tahap7/blind_tiles/`.
-2. Catat koordinat `(Row_Tile, Col_Tile)` setiap kapal terang yang terlihat ke `outputs/tahap7/ground_truth_tile_kapal.csv` (mengacu ke daftar bounds di `outputs/tahap7/daftar_blind_tiles.csv`).
-3. Jalankan ulang sel **2B** pada `Tahap_6_7_Selat_Madura_Colab.ipynb` untuk menghitung **`TP`, `FP`, `FN`, `Precision`, `Recall`, dan `F1-Score`** sekaligus untuk **CA-CFAR** dan **Otsu Global** (`outputs/tahap7/evaluasi_tile_cfar_vs_otsu.csv`).
+### B. Verifikasi *Blind Grid* Full-AOI (`outputs/tahap7/alat_anotasi_blind_tiles.html` — Untuk Sensus `FN`, `Recall`, & Otsu)
+1. Buka `outputs/tahap7/alat_anotasi_blind_tiles.html` di browser (klik dua kali di Explorer). Tersedia **75 grid tile (`5 × 5` non-overlapping per tanggal, `500 × 500` px)** yang mencakup `100%` area Selat Madura **tanpa overlay CFAR**.
+2. Klik tiap kapal putih terang yang terlihat (atau tekan **Spasi** untuk menandai kosong & langsung lanjut tile berikutnya), lalu simpan hasilnya ke `outputs/tahap7/ground_truth_tile_kapal.csv`.
+3. Jalankan ulang sel **2B** pada `Tahap_6_7_Selat_Madura_Colab.ipynb` untuk mencocokkan **koordinat global citra** guna menghitung **`TP`, `FP`, `FN`, `Precision`, `Recall`, dan `F1-Score`** untuk **CA-CFAR** dan **Otsu Global** (`outputs/tahap7/evaluasi_tile_cfar_vs_otsu.csv`).
