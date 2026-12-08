@@ -1,11 +1,11 @@
 Metode,TP,FP,FN,Precision,Recall,F1_Score
-CA-CFAR Murni (Tanpa Filter),40,7,2,0.8511,0.9524,0.8989
-CA-CFAR + Aturan Piksel >= 15,40,3,2,0.9302,0.9524,0.9412
-CA-CFAR + Logistic Regression (LODO),39,1,3,0.975,0.9286,0.9512
-CA-CFAR + Logistic Regression (Spatial),39,1,3,0.975,0.9286,0.9512
-CA-CFAR + SVM RBF (LODO),39,1,3,0.975,0.9286,0.9512
-CA-CFAR + SVM RBF (Spatial),39,1,3,0.975,0.9286,0.9512
-CA-CFAR + Random Forest (LODO),39,1,3,0.975,0.9286,0.9512
-CA-CFAR + Random Forest (Spatial),39,1,3,0.975,0.9286,0.9512
-CA-CFAR + Gradient Boosting (LODO),39,1,3,0.975,0.9286,0.9512
-CA-CFAR + Gradient Boosting (Spatial),39,1,3,0.975,0.9286,0.9512
+CA-CFAR Murni (Tanpa Filter),40,140,2,0.2222,0.9524,0.3604
+CA-CFAR + Aturan Piksel >= 15,40,96,2,0.2941,0.9524,0.4494
+CA-CFAR + Logistic Regression (LODO),39,82,3,0.3223,0.9286,0.4785
+CA-CFAR + Logistic Regression (Spatial),39,88,3,0.3071,0.9286,0.4615
+CA-CFAR + SVM RBF (LODO),39,96,3,0.2889,0.9286,0.4407
+CA-CFAR + SVM RBF (Spatial),39,98,3,0.2847,0.9286,0.4358
+CA-CFAR + Random Forest (LODO),39,89,3,0.3047,0.9286,0.4588
+CA-CFAR + Random Forest (Spatial),39,99,3,0.2826,0.9286,0.4333
+CA-CFAR + Gradient Boosting (LODO),39,97,3,0.2868,0.9286,0.4382
+CA-CFAR + Gradient Boosting (Spatial),39,107,3,0.2671,0.9286,0.4149
