@@ -11,8 +11,9 @@
 - `Tahap_1_3_Selat_Madura_Colab.ipynb` — Akuisisi, metadata, eksplorasi dataset, AOI clip, static masking, Lee 5×5 & Median 3×3, ENL.
 - `Tahap_4_5_Selat_Madura_Colab.ipynb` — 2D CA-CFAR *from scratch*, perbandingan Otsu, uji sensitivitas, Two-Pass CCL *from scratch*, ekstraksi fitur ukuran kapal (Stasolla & Greidanus, 2016), Freeman Chain Code.
 - `Tahap_6_7_Selat_Madura_Colab.ipynb` — Fourier Descriptor, tabel atribut lengkap, peta kepadatan, analisis perubahan antar tanggal (P3), lembar verifikasi & evaluasi ground truth.
+- `Tahap_8_ML_PostCFAR_Selat_Madura_Colab.ipynb` *(branch `ml-post-cfar`)* — Eksperimen lanjutan filter *false positive* pasca-CA-CFAR menggunakan *Machine Learning* berbasis fitur (`Logistic Regression`, `SVM RBF`, `Random Forest`, `Gradient Boosting`) dengan validasi *Stratified 5-Fold* & *Leave-One-Date-Out*.
 - `Dataset/GeoJson/selatmadura.geojson` — Batas Area of Interest (AOI) Selat Madura.
-- `outputs/` — Seluruh tabel CSV, grafik PNG, peta deteksi/kepadatan, dan lembar verifikasi.
+- `outputs/` — Seluruh tabel CSV, grafik PNG, peta deteksi/kepadatan, lembar verifikasi, dan hasil eksperimen ML (`outputs/tahap8/`).
 
 > **Catatan Dataset:** File `.zip` citra mentah Sentinel-1 dan folder `processed/*.tif` tidak di-commit ke GitHub karena ukuran file besar; seluruhnya tersedia di folder Google Drive bersama `PCD/Tubes_PCD`.
 

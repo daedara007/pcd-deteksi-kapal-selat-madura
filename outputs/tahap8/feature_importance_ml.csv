@@ -1,0 +1,16 @@
+Fitur,RF_Gini_Importance,LODO_Permutation_F1_Drop
+VV_Max_dB,0.1212,0.0063
+Perimeter_m,0.1176,-0.0025
+Jumlah_Piksel,0.1103,-0.0098
+VH_Max_dB,0.109,0.0022
+Panjang_m,0.1056,0.0005
+Luas_m2,0.101,-0.0121
+VV_Mean_dB,0.0845,0.0102
+Lebar_m,0.0791,-0.0036
+VH_Mean_dB,0.0579,0.0049
+Kekompakan,0.0317,0.0046
+FD_H4,0.0234,0.0005
+Rasio_Sumbu,0.0202,0.0053
+FD_H3,0.0137,0.004
+FD_H2,0.0128,0.0085
+Solidity,0.012,-0.0032
