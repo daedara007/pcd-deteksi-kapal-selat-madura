@@ -1,0 +1,3 @@
+Metode,TP,FP,FN,Precision,Recall,F1_Score
+CA-CFAR,40,7,2,0.8511,0.9524,0.8989
+Otsu_Global,12,11480,30,0.001,0.2857,0.0021
