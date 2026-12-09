@@ -38,6 +38,8 @@ jupyter nbconvert --to notebook --execute --inplace Tahap_6_7_Selat_Madura_Colab
 2. Jalankan notebook secara berurutan: `Tahap_1_3` → `Tahap_4_5` → `Tahap_6_7`.
 
 > **Catatan Dataset:** File `.zip` citra mentah Sentinel-1 dan folder `processed/*.tif` tidak di-commit ke GitHub karena ukuran file besar. Data berasal dari ekspor Copernicus Browser (`Gamma0 linear`, piksel `8,35 × 8,29 m` pada `EPSG:4326`), dengan metadata katalog resmi ESA Copernicus Dataspace (`Sentinel-1D`, lintasan tunggal `DESCENDING Rel. Orbit 3`, akuisisi `~22:08 UTC` / `05:08 WIB`) tercatat lengkap di `outputs/tahap1/metadata_scenes.csv`.
+>
+> **Reprodusibilitas & Seed Acak:** Tahap 1–7 sepenuhnya deterministik (tidak memakai generator angka acak; pemartisian grid Full-AOI 5×5 bersifat deterministik berurutan). Pada branch eksperimen `ml-post-cfar` (`Tahap 8`), seluruh pemisahan lipatan CV, klasifikator (`RandomForestClassifier`, `SVC`, `LogisticRegression`, `GradientBoostingClassifier`), dan *permutation importance* dikunci dengan `random_state=42`. Seluruh kontributor tim (`daedara007`, `nirvanaguys`, `TiaraSaparang`) tercatat pada riwayat commit dan trailer `Co-authored-by`.
 
 ---
 
