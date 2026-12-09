@@ -5,9 +5,9 @@
 - **Muhammad Wisnu Wardhana (11241063)** — Tahap 1–3 (Akuisisi data Sentinel-1, metadata, eksplorasi dataset, prapemrosesan SAR)
 - **Tiara Saparang (11241085)** — Tahap 6–7 (Ground truth manual 180 kandidat + blind tiles, representasi kontur & peta kepadatan, evaluasi metrik & analisis galat)
 
-> **Branch Repository:**
-> - **`main`** — Pipeline utama Tugas Besar (**Tahap 1–7**, versi standar yang dinilai sesuai proposal).
-> - **`ml-post-cfar`** — Cabang eksperimen tambahan (**Tahap 8**: filter *false positive* pasca-CA-CFAR berbasis *Machine Learning* dengan validasi *Spatial Block `GroupKFold`* & *Leave-One-Date-Out*).
+> **Branch & Struktur Pipeline Repository:**
+> - **`main`** — Cabang utama terpadu siap evaluasi yang memuat **Pipeline Inti (Tahap 1–7)** sesuai proposal, plus dua modul tambahan bebas konflik: **Tahap 8 (Bonus ML Post-CFAR)** di `outputs/tahap8/` dan **Tahap 8B (Dual-Pol `VV+VH`, *Merging Sidelobe* Terarah, & *Core Bounding Box*)** di `outputs/tahap8_dualpol/`.
+> - *(Cabang pengembangan `ml-post-cfar` & `tahap8-dualpol-coresize` dipertahankan sebagai arsip riwayat).*
 
 ---
 
@@ -15,6 +15,8 @@
 - `Tahap_1_3_Selat_Madura_Colab.ipynb` — Akuisisi, metadata (`metadata_scenes.csv`), eksplorasi dataset, AOI clip, *static masking*, Lee 5×5 & Median 3×3, ENL.
 - `Tahap_4_5_Selat_Madura_Colab.ipynb` — 2D CA-CFAR *from scratch*, perbandingan Otsu, uji sensitivitas 3 tanggal, Two-Pass CCL *from scratch*, ekstraksi fitur ukuran (`Panjang_m`, `Lebar_m`, `Perimeter_m`, `Kekompakan` bebas clamp, `Eksentrisitas`, tekstur `GLCM`), Freeman Chain Code.
 - `Tahap_6_7_Selat_Madura_Colab.ipynb` — Fourier Descriptor, tabel atribut lengkap, peta kepadatan, analisis P3 antar tanggal, lembar verifikasi kandidat, generator *blind verification tiles* (`outputs/tahap7/blind_tiles/`), & evaluasi ground truth.
+- `Tahap_8_ML_PostCFAR_Selat_Madura_Colab.ipynb` — *(Bonus ML)* Penyaring *false positive* pasca-CA-CFAR (Logistic Regression, SVM RBF, Random Forest, Gradient Boosting) dengan *Spatial Block `GroupKFold`* & *Leave-One-Date-Out*, dibandingkan *apple-to-apple* terhadap `Piksel >= 15` (`outputs/tahap8/`).
+- `Tahap_8B_DualPol_CoreSize_Selat_Madura_Colab.ipynb` — *(Lanjutan Fisik SAR)* Ablasi penyaringan Dual-Pol (`VV + VH`), *merging sidelobe* terarah, serta kalibrasi ukuran *Core Bounding Box* berbasis `cv2.minAreaRect` (`outputs/tahap8_dualpol/`).
 - `Dataset/GeoJson/selatmadura.geojson` — Batas Area of Interest (AOI) Selat Madura.
 - `outputs/` — Seluruh tabel CSV, grafik PNG, peta deteksi/kepadatan, dan lembar verifikasi.
 - `requirements.txt` — Daftar pustaka dan versi Python yang teruji.
@@ -39,7 +41,7 @@ jupyter nbconvert --to notebook --execute --inplace Tahap_6_7_Selat_Madura_Colab
 
 > **Catatan Dataset:** File `.zip` citra mentah Sentinel-1 dan folder `processed/*.tif` tidak di-commit ke GitHub karena ukuran file besar. Data berasal dari ekspor Copernicus Browser (`Gamma0 linear`, piksel `8,35 × 8,29 m` pada `EPSG:4326`), dengan metadata katalog resmi ESA Copernicus Dataspace (`Sentinel-1D`, lintasan tunggal `DESCENDING Rel. Orbit 3`, akuisisi `~22:08 UTC` / `05:08 WIB`) tercatat lengkap di `outputs/tahap1/metadata_scenes.csv`.
 >
-> **Reprodusibilitas & Seed Acak:** Tahap 1–7 sepenuhnya deterministik (tidak memakai generator angka acak; pemartisian grid Full-AOI 5×5 bersifat deterministik berurutan). Pada branch eksperimen `ml-post-cfar` (`Tahap 8`), seluruh pemisahan lipatan CV, klasifikator (`RandomForestClassifier`, `SVC`, `LogisticRegression`, `GradientBoostingClassifier`), dan *permutation importance* dikunci dengan `random_state=42`.
+> **Reprodusibilitas & Seed Acak:** Tahap 1–7 dan Tahap 8B sepenuhnya deterministik (tidak memakai generator angka acak; pemartisian grid Full-AOI 5×5 bersifat deterministik berurutan). Pada `Tahap_8_ML_PostCFAR_Selat_Madura_Colab.ipynb` (`outputs/tahap8/`), seluruh pemisahan lipatan CV, klasifikator (`RandomForestClassifier`, `SVC`, `LogisticRegression`, `GradientBoostingClassifier`), dan *permutation importance* dikunci dengan `random_state=42`.
 >
 > **Pemetaan Akun GitHub & Kontributor:** Ketiga anggota kelompok tercatat resmi di tab *Contributors* GitHub melalui riwayat commit dan trailer `Co-authored-by`:
 > - `daedara007` → **Kevin Jonathan Wijaya (11241040)**
@@ -53,8 +55,9 @@ jupyter nbconvert --to notebook --execute --inplace Tahap_6_7_Selat_Madura_Colab
 | :--- | :--- | :--- | :--- |
 | Mg 12–13 | Tim (Wisnu, Kevin, Tiara) | Penentuan topik, penyesuaian AOI Selat Madura pasca-Asistensi 1, akuisisi 3 tanggal Copernicus Browser, penyusunan proposal. | `Dataset/GeoJson/selatmadura.geojson`, `docs/proposal_pcd (1).docx` |
 | Mg 13–14 | Muhammad Wisnu Wardhana (`nirvanaguys`) | Tahap 1–3: metadata resmi katalog Copernicus, eksplorasi statistik `VV/VH`, *static mask*, perbandingan ENL `Lee 5×5` vs `Median 3×3`. | `Tahap_1_3_Selat_Madura_Colab.ipynb`, `outputs/tahap1–3/` |
-| Mg 14–15 | Kevin Jonathan Wijaya (`daedara007`) | Tahap 4–5 & Git: `CA-CFAR` & `Two-Pass CCL` *from scratch*, uji sensitivitas 3 tanggal & F1, `GLCM` + `Eksentrisitas`, alat klik & sensus 141 titik Full-AOI, eksperimen ML (`ml-post-cfar`), penyusunan laporan. | Commits `b776a84..facbcfc` (`main`), `45e19e2..4d2e242` (`ml-post-cfar`) |
+| Mg 14–15 | Kevin Jonathan Wijaya (`daedara007`) | Tahap 4–5 & Git: `CA-CFAR` & `Two-Pass CCL` *from scratch*, uji sensitivitas 3 tanggal & F1, `GLCM` + `Eksentrisitas`, alat klik & sensus 141 titik Full-AOI, eksperimen ML (`Tahap 8`), penyusunan laporan. | Commits `b776a84..024a792` (`main`), `cf8a706..79fdb88` (`ml-post-cfar`) |
 | Mg 14–15 | Tiara Saparang (`TiaraSaparang`) | Tahap 6–7: verifikasi GT 180 kandidat (`137 TP`, `43 FP`, `4 dobel`), `Chain Code` & `Fourier Descriptor`, peta kepadatan, analisis P3 & sumber galat. | `outputs/tahap5/kandidat_ground_truth_label.csv`, `outputs/tahap6–7/` |
+| Mg 15–16 | Muhammad Wisnu Wardhana (`nirvanaguys`) | Tahap 8B: ablasi penyaringan Dual-Pol (`VV + VH`), *merging sidelobe* terarah, serta kalibrasi *Core Bounding Box* (`cv2.minAreaRect`). | `Tahap_8B_DualPol_CoreSize_Selat_Madura_Colab.ipynb`, PR `#1` (`c5f671d`, `e804f41`, merge `536463c`) |
 
 ---
 
