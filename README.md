@@ -36,8 +36,8 @@ jupyter nbconvert --to notebook --execute --inplace Tahap_6_7_Selat_Madura_Colab
 
 ### 2. Menjalankan di Google Colab
 1. Unggah file `.zip` citra mentah Sentinel-1 dan `Dataset/GeoJson/selatmadura.geojson` ke folder Google Drive `MyDrive/PCD/Tubes_PCD/Dataset/` (atau clone repo ini lalu siapkan folder `Dataset/`).
-   - *Tautan Google Drive dataset bersama:* `<tambahkan URL Drive share link tim di sini setelah set akses Anyone with the link (Viewer)>`
-2. Jalankan notebook secara berurutan: `Tahap_1_3` → `Tahap_4_5` → `Tahap_6_7`.
+   - *Tautan Google Drive dataset bersama (Anyone with the link — Viewer):* https://drive.google.com/drive/folders/1IeH8uwFU_gebSVEBC4krdpYvv10Lllcs?usp=drive_link
+2. Jalankan notebook secara berurutan: `Tahap_1_3` → `Tahap_4_5` → `Tahap_6_7` (dan opsional `Tahap_8_ML_PostCFAR` / `Tahap_8B_DualPol_CoreSize`).
 
 > **Catatan Dataset:** File `.zip` citra mentah Sentinel-1 dan folder `processed/*.tif` tidak di-commit ke GitHub karena ukuran file besar. Data berasal dari ekspor Copernicus Browser (`Gamma0 linear`, piksel `8,35 × 8,29 m` pada `EPSG:4326`), dengan metadata katalog resmi ESA Copernicus Dataspace (`Sentinel-1D`, lintasan tunggal `DESCENDING Rel. Orbit 3`, akuisisi `~22:08 UTC` / `05:08 WIB`) tercatat lengkap di `outputs/tahap1/metadata_scenes.csv`.
 >
