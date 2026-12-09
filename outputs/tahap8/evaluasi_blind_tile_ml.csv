@@ -1,0 +1,11 @@
+Metode,TP,FP,FN,Precision,Recall,F1_Score
+CA-CFAR Murni (Tanpa Filter),139,41,2,0.7722,0.9858,0.866
+CA-CFAR + Aturan Piksel >= 15,133,3,8,0.9779,0.9433,0.9603
+CA-CFAR + Logistic Regression (LODO),121,0,20,1.0,0.8582,0.9237
+CA-CFAR + Logistic Regression (Spatial),126,1,15,0.9921,0.8936,0.9403
+CA-CFAR + SVM RBF (LODO),131,4,10,0.9704,0.9291,0.9493
+CA-CFAR + SVM RBF (Spatial),132,5,9,0.9635,0.9362,0.9496
+CA-CFAR + Random Forest (LODO),125,3,16,0.9766,0.8865,0.9294
+CA-CFAR + Random Forest (Spatial),132,6,9,0.9565,0.9362,0.9462
+CA-CFAR + Gradient Boosting (LODO),128,8,13,0.9412,0.9078,0.9242
+CA-CFAR + Gradient Boosting (Spatial),134,12,7,0.9178,0.9504,0.9338
