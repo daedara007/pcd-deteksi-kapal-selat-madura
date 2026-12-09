@@ -12,6 +12,7 @@
 ---
 
 ## Struktur Proyek
+- `Pipeline_Lengkap_Selat_Madura_Colab.ipynb` — **Notebook terpadu sekali klik (`Run all`)** yang menggabungkan seluruh pipeline **Tahap 1–8B** dalam 1 berkas Colab/Lokal.
 - `Tahap_1_3_Selat_Madura_Colab.ipynb` — Akuisisi, metadata (`metadata_scenes.csv`), eksplorasi dataset, AOI clip, *static masking*, Lee 5×5 & Median 3×3, ENL.
 - `Tahap_4_5_Selat_Madura_Colab.ipynb` — 2D CA-CFAR *from scratch*, perbandingan Otsu, uji sensitivitas 3 tanggal, Two-Pass CCL *from scratch*, ekstraksi fitur ukuran (`Panjang_m`, `Lebar_m`, `Perimeter_m`, `Kekompakan` bebas clamp, `Eksentrisitas`, tekstur `GLCM`), Freeman Chain Code.
 - `Tahap_6_7_Selat_Madura_Colab.ipynb` — Fourier Descriptor, tabel atribut lengkap, peta kepadatan, analisis P3 antar tanggal, lembar verifikasi kandidat, generator *blind verification tiles* (`outputs/tahap7/blind_tiles/`), & evaluasi ground truth.
@@ -37,7 +38,7 @@ jupyter nbconvert --to notebook --execute --inplace Tahap_6_7_Selat_Madura_Colab
 ### 2. Menjalankan di Google Colab
 1. Unggah file `.zip` citra mentah Sentinel-1 dan `Dataset/GeoJson/selatmadura.geojson` ke folder Google Drive `MyDrive/PCD/Tubes_PCD/Dataset/` (atau clone repo ini lalu siapkan folder `Dataset/`).
    - *Tautan Google Drive dataset bersama (Anyone with the link — Viewer):* https://drive.google.com/drive/folders/1IeH8uwFU_gebSVEBC4krdpYvv10Lllcs?usp=drive_link
-2. Jalankan notebook secara berurutan: `Tahap_1_3` → `Tahap_4_5` → `Tahap_6_7` (dan opsional `Tahap_8_ML_PostCFAR` / `Tahap_8B_DualPol_CoreSize`).
+2. Buka **`Pipeline_Lengkap_Selat_Madura_Colab.ipynb`** di Google Colab untuk menjalankan seluruh tahap (**Tahap 1–8B**) dalam satu klik **Runtime → Run all** *(atau jalankan versi modular secara berurutan: `Tahap_1_3` → `Tahap_4_5` → `Tahap_6_7` → `Tahap_8_ML_PostCFAR` → `Tahap_8B_DualPol_CoreSize`)*.
 
 > **Catatan Dataset:** File `.zip` citra mentah Sentinel-1 dan folder `processed/*.tif` tidak di-commit ke GitHub karena ukuran file besar. Data berasal dari ekspor Copernicus Browser (`Gamma0 linear`, piksel `8,35 × 8,29 m` pada `EPSG:4326`), dengan metadata katalog resmi ESA Copernicus Dataspace (`Sentinel-1D`, lintasan tunggal `DESCENDING Rel. Orbit 3`, akuisisi `~22:08 UTC` / `05:08 WIB`) tercatat lengkap di `outputs/tahap1/metadata_scenes.csv`.
 >
